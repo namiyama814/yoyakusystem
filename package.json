@@ -1,0 +1,27 @@
+{
+  "name": "sofa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && vite build",
+    "dev": "astro build && vite",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "npm run build && cf deploy --prebuilt --mode production"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "cf": "^1.4.0",
+    "hono": "^5.0.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "miniflare": "^5.20261217.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,26 @@
+---
+import '../style.css'
+export function getStaticPaths(){
+ return [undefined,'reserve','me'].map(page=>({params:{page}}))
+}
+const current=Astro.params.page
+---
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>しずかなソファ</title>
+</head>
+<body>
+<header class="flex items-center justify-between">
+<a href="/" class="brand flex items-center gap-3"><svg width="32" height="28" viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 13V8Q6 4 11 4H25Q30 4 30 8V13M8 25v2m20-2v2M9 18H27V15a3.5 3.5 0 0 1 7 0v6q0 4-4 4H6q-4 0-4-4v-6a3.5 3.5 0 0 1 7 0Z"/></svg>しずかなソファ</a>
+<button id="user" hidden></button>
+</header>
+<main>
+<nav class="flex gap-7">{[['','ホーム'],['reserve','予約する'],['me','自分の予約']].map(([url,label])=><a aria-current={(current??'')===url?'page':undefined} href={'/'+url}>{label}</a>)}</nav>
+<section id="view">読み込み中…</section>
+<p role="status" id="message"></p>
+</main>
+<dialog><div id="confirm"></div><div class="flex gap-3 mt-6"><button id="back">戻る</button><button class="primary" id="ok">確定</button></div></dialog>
+<script>import '../client'</script>
+</body></html>
